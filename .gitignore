@@ -1,0 +1,16 @@
+node_modules
+.DS_Store
+*.pem
+*.log
+*.tsbuildinfo
+
+# build output
+dist
+.output
+.nitro
+.tanstack
+.vercel
+
+# env files
+.env*
+!.env.example
