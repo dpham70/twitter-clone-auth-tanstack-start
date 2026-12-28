@@ -101,7 +101,7 @@ export default function EditProfileModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Edit Profile</DialogTitle>
         </DialogHeader>
@@ -127,6 +127,7 @@ export default function EditProfileModal({
             />
             <Button
               onClick={() => bannerInputRef.current?.click()}
+              aria-label="Change banner"
               variant={"ghost"}
               type="button"
               className="absolute top-2 right-2 bg-black bg-opacity-50 text-white rounded-full p-2 hover:bg-opacity-70"
@@ -154,6 +155,7 @@ export default function EditProfileModal({
               />
               <Button
                 onClick={() => avatarInputRef.current?.click()}
+                aria-label="Change avatar"
                 variant={"ghost"}
                 type="button"
                 className="absolute bottom-0 left-0 bg-black bg-opacity-50 text-white rounded-full p-1 hover:bg-opacity-70"

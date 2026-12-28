@@ -53,7 +53,7 @@ export default function ProfileHeader({
   const isOwnProfile = currentUser.id === user.id;
   return (
     <div className="border-b border-border">
-      <div className="h-48 bg-gradient-to-r from-blue-400 to-purple-500 relative">
+      <div className="h-32 sm:h-48 bg-gradient-to-r from-blue-400 to-purple-500 relative">
         {user.image?.startsWith("https://res.cloudinary.com/") ? (
           <CloudinaryImage
             src={user.image}
@@ -100,10 +100,10 @@ export default function ProfileHeader({
         {/* User Details */}
         <div className="space-y-3">
           <div>
-            <h1 className="text-2xl font-bold">{user.name}</h1>
+            <h1 className="text-2xl font-bold wrap-anywhere">{user.name}</h1>
             <p className="text-muted-foreground">@{user.username}</p>
           </div>
-          {user.bio && <p className="text-foreground">{user.bio}</p>}
+          {user.bio && <p className="text-foreground wrap-anywhere">{user.bio}</p>}
 
           <div className="flex items-center space-x-4 text-muted-foreground text-sm">
             <div className="flex items-center space-x-1">
@@ -112,7 +112,7 @@ export default function ProfileHeader({
             </div>
           </div>
 
-          <div className="flex items-center space-x-6 text-sm">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm sm:gap-x-6">
             <div className="flex items-center space-x-1">
               <span className="font-semibold text-foreground">
                 {followingCount}

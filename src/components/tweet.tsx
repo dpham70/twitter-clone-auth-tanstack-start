@@ -81,26 +81,29 @@ export default function Tweet({ tweet, currentUserId }: TweetProps) {
             <AvatarFallback> {getInitials(tweet.author.name)} </AvatarFallback>
           </Avatar>
 
-          <div className="flex-1 space-y-2">
+          <div className="min-w-0 flex-1 space-y-2">
             <div className="flex items-center space-x-2">
               <button
-                className="font-semibold hover:underline cursor-pointer"
+                className="min-w-0 truncate font-semibold hover:underline cursor-pointer"
                 onClick={openAuthorProfile}
               >
                 {tweet.author.name}
               </button>
               <button
-                className="text-muted-foreground hover:underline cursor-pointer"
+                className="min-w-0 shrink-[999] truncate text-muted-foreground hover:underline cursor-pointer"
                 onClick={openAuthorProfile}
               >
                 @{tweet.author.username}
               </button>
               <span className="text-muted-foreground">.</span>
-              <span className="text-muted-foreground" suppressHydrationWarning>
+              <span
+                className="shrink-0 text-muted-foreground"
+                suppressHydrationWarning
+              >
                 {formatTimeAgo(new Date(tweet.createdAt))}
               </span>
             </div>
-            <p className="text-foreground whitespace-pre-wrap">
+            <p className="text-foreground whitespace-pre-wrap wrap-anywhere">
               {tweet.content}
             </p>
 
@@ -117,10 +120,11 @@ export default function Tweet({ tweet, currentUserId }: TweetProps) {
               </div>
             )}
 
-            <div className="flex items-center space-x-6 text-muted-foreground">
+            <div className="-mx-2.5 flex items-center justify-between text-muted-foreground sm:mx-0 sm:justify-start sm:gap-6">
               <Button
                 variant={"ghost"}
                 onClick={handleReply}
+                aria-label="Reply"
                 className="flex items-center space-x-2 hover:text-primary"
               >
                 <MessageCircle className="h-4 w-4" />
@@ -128,6 +132,8 @@ export default function Tweet({ tweet, currentUserId }: TweetProps) {
               <Button
                 variant={"ghost"}
                 className="flex items-center space-x-2 hover:text-green-500"
+                aria-label={`Retweet, ${tweet.retweets.length}`}
+                aria-pressed={isRetweeted}
                 onClick={(e) => {
                   e.stopPropagation();
                   toggleRetweet.mutate(!isRetweeted);
@@ -141,6 +147,8 @@ export default function Tweet({ tweet, currentUserId }: TweetProps) {
               <Button
                 variant={"ghost"}
                 className="flex items-center space-x-2 hover:text-red-500"
+                aria-label={`Like, ${tweet.likes.length}`}
+                aria-pressed={isLiked}
                 onClick={(e) => {
                   e.stopPropagation();
                   toggleLike.mutate(!isLiked);
@@ -155,6 +163,7 @@ export default function Tweet({ tweet, currentUserId }: TweetProps) {
               </Button>
               <Button
                 variant={"ghost"}
+                aria-label="Share"
                 className="flex items-center space-x-2 hover:text-primary"
               >
                 <Share className="h-4 w-4" />
@@ -165,7 +174,7 @@ export default function Tweet({ tweet, currentUserId }: TweetProps) {
       </div>
       {/* Reply Composer */}
       {showReplyComposer && (
-        <div className="p-4 border-b border-border">
+        <div className="border-b border-border sm:p-4">
           <TweetComposer
             placeholder="Tweet your reply..."
             onSubmit={handleCreateReply}

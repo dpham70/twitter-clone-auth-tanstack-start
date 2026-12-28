@@ -1,5 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Navigate, createFileRoute, redirect } from "@tanstack/react-router";
+import MainLayout from "@/components/main-layout";
+import { PageLoading } from "@/components/route-status";
 import TweetDetail from "@/components/tweet/tweet-detail";
 import { tweetQuery, tweetRepliesQuery } from "@/lib/queries";
 import { seo } from "@/lib/seo";
@@ -54,6 +56,7 @@ export const Route = createFileRoute("/_authed/tweet/$id")({
     };
   },
   remountDeps: ({ params }) => params,
+  pendingComponent: PageLoading,
   component: TweetPage,
 });
 
@@ -67,6 +70,8 @@ function TweetPage() {
   if (!tweet) return <Navigate to="/" replace />;
 
   return (
-    <TweetDetail tweet={tweet} replies={replies} currentUserId={user.id} />
+    <MainLayout>
+      <TweetDetail tweet={tweet} replies={replies} currentUserId={user.id} />
+    </MainLayout>
   );
 }

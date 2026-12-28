@@ -70,7 +70,7 @@ function NotificationsPage() {
       </div>
 
       {notifications.length === 0 ? (
-        <div className="flex flex-col items-center justify-center h-64 text-center">
+        <div className="flex flex-col items-center justify-center h-64 px-4 text-center">
           <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mb-4">
             <Heart className="h-8 w-8 text-muted-foreground" />
           </div>
@@ -103,7 +103,7 @@ function NotificationsPage() {
                       </AvatarFallback>
                     </Avatar>
 
-                    <div className="flex-1">
+                    <div className="min-w-0 flex-1 wrap-anywhere">
                       <p className="text-sm">
                         <Link
                           to="/profile/$username"
@@ -130,7 +130,7 @@ function NotificationsPage() {
                   </div>
 
                   {notification.tweet && (
-                    <div className="mt-3 ml-10">
+                    <div className="mt-3 sm:ml-10">
                       <div className="bg-muted/50 rounded-lg p-3">
                         <div className="flex items-center space-x-2 mb-2">
                           <Avatar className="h-6 w-6">
@@ -146,15 +146,15 @@ function NotificationsPage() {
                             params={{
                               username: notification.tweet.author.username ?? "",
                             }}
-                            className="text-sm font-semibold hover:underline"
+                            className="min-w-0 truncate text-sm font-semibold hover:underline"
                           >
                             {notification.tweet.author.name}
                           </Link>
-                          <span className="text-xs text-muted-foreground">
+                          <span className="min-w-0 shrink-[999] truncate text-xs text-muted-foreground">
                             @{notification.tweet.author.username}
                           </span>
                         </div>
-                        <p className="text-sm text-muted-foreground line-clamp-3">
+                        <p className="text-sm text-muted-foreground line-clamp-3 wrap-anywhere">
                           {notification.tweet.content}
                         </p>
                       </div>
