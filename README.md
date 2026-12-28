@@ -9,6 +9,7 @@ A full-stack Twitter/X clone built with TanStack Start, Better Auth, Prisma, Neo
 - **Interactions**: Likes, retweets, replies, follows
 - **Profiles**: Posts/Replies/Likes/Retweets tabs and a profile editor with avatar and banner uploads
 - **Notifications**: Activity feed with an unread badge, marked as read on visit
+- **Dark Mode: Follows the system setting by default, with a System / Light / Dark choice in the account menu that is saved per browser
 
 ## Tech Stack
 
