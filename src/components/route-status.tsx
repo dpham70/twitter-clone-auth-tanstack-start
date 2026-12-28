@@ -11,7 +11,7 @@ function Spinner() {
 
 export function FullPageLoading() {
   return (
-    <div className="min-h-screen flex items-center justify-center">
+    <div className="min-h-dvh flex items-center justify-center">
       <Spinner />
     </div>
   );
@@ -21,7 +21,7 @@ export function FullPageLoading() {
 export function PageLoading() {
   return (
     <MainLayout>
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="h-[60dvh] flex items-center justify-center">
         <Spinner />
       </div>
     </MainLayout>
@@ -39,7 +39,7 @@ export function RouteError() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center gap-4">
+    <div className="min-h-dvh flex flex-col items-center justify-center gap-4">
       <h1 className="text-2xl font-bold">Something went wrong</h1>
       <Button onClick={retry}>Try again</Button>
     </div>
@@ -48,7 +48,7 @@ export function RouteError() {
 
 export function NotFound() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center gap-4">
+    <div className="min-h-dvh flex flex-col items-center justify-center gap-4">
       <h1 className="text-2xl font-bold">404 - Page not found</h1>
       <Link to="/" className="text-primary hover:underline">
         Go home

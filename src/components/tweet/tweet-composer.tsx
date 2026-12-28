@@ -106,7 +106,7 @@ export default function TweetComposer({
               <AvatarFallback> {getInitials(user.name ?? "")} </AvatarFallback>
             </Avatar>
           )}
-          <div className="flex-1 space-y-3">
+          <div className="min-w-0 flex-1 space-y-3">
             <Textarea
               placeholder={placeholder}
               value={content}
@@ -125,6 +125,7 @@ export default function TweetComposer({
                 <Button
                   type="button"
                   onClick={removeImage}
+                  aria-label="Remove image"
                   className="absolute top-2 right-2 bg-black bg-opacity-50 text-white rounded-full p-1 hover:bg-opacity-70"
                 >
                   <X className="h-4 w-4" />
@@ -132,7 +133,7 @@ export default function TweetComposer({
               </div>
             )}
 
-            <div className="flex justify-between items-center">
+            <div className="flex flex-wrap justify-between items-center gap-y-2">
               <div className="flex space-x-4">
                 <input
                   type="file"
@@ -145,6 +146,7 @@ export default function TweetComposer({
                   onClick={() => fileInputRef.current?.click()}
                   variant={"ghost"}
                   type="button"
+                  aria-label="Add image"
                   className="text-blue-500 hover:text-blue-600 p-2"
                 >
                   <ImageIcon className="w-5 h-5" />
@@ -159,7 +161,7 @@ export default function TweetComposer({
                   <Button
                     type="button"
                     variant="outline"
-                    className="rounded-full px-6"
+                    className="rounded-full px-4 sm:px-6"
                     onClick={onCancel}
                   >
                     Cancel
@@ -168,7 +170,7 @@ export default function TweetComposer({
 
                 <Button
                   type="submit"
-                  className="rounded-full px-6"
+                  className="rounded-full px-4 sm:px-6"
                   disabled={!content.trim() || content.length > 280}
                 >
                   {isLoading

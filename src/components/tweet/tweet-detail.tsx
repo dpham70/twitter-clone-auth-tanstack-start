@@ -44,7 +44,7 @@ export default function TweetDetail({
 }: TweetDetailProps) {
   const router = useRouter();
   return (
-    <div className="max-w-2xl mx-auto">
+    <div>
       <div className="flex items-center p-4 border-b border-border">
         <Button
           variant="ghost"

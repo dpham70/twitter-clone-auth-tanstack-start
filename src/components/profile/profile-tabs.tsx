@@ -67,15 +67,15 @@ export default function ProfileTabs({
             <Button
               variant="ghost"
               key={key}
-              className={`flex-1 rounded-none border-b-2 py-5 ${
+              className={`h-auto min-w-0 flex-1 rounded-none border-b-2 px-1 py-2 sm:h-8 sm:px-2.5 sm:py-5 ${
                 isActive
                   ? "border-b-4 border-black-400 text-primary"
                   : "border-transparent text-muted-foreground hover:text-foreground"
               }`}
               onClick={() => onTabChange(tab.id)}
             >
-              <div className="flex items-center space-x-2">
-                <Icon className="w-4 h-4" />
+              <div className="flex flex-col items-center sm:flex-row sm:gap-2">
+                <Icon className="hidden size-4 sm:block" />
                 <span className="font-medium">{tab.label}</span>
                 <span className="text-sm text-muted-foreground">
                   {tab.count}
