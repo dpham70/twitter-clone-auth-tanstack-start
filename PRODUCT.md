@@ -37,6 +37,7 @@ The same Twitter clone, on the same database schema, built in both Next.js and T
 - Tweets of up to 280 characters with one optional image of up to 5 MB.
 - Profiles with Posts, Replies, Likes, and Retweets tabs, and an editor for name, username, bio, avatar, and banner.
 - Notifications for likes, retweets, replies, and follows, with an unread badge. They are marked as read on visit.
+- Light and dark themes. The app follows the system setting unless the user picks one in the account menu.
 
 **What does not exist**
 

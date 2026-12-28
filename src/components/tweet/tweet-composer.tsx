@@ -111,7 +111,7 @@ export default function TweetComposer({
               placeholder={placeholder}
               value={content}
               onChange={(e) => setContent(e.target.value)}
-              className="min-h-[100px] border-0 resize-none text-lg placeholder:text-muted-foreground focus-visible:ring-0"
+              className="min-h-[100px] border-0 resize-none text-lg placeholder:text-muted-foreground focus-visible:ring-0 dark:bg-transparent"
               maxLength={280}
             />
 

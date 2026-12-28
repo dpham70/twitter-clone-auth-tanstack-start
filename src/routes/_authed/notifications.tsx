@@ -86,7 +86,7 @@ function NotificationsPage() {
             <div
               key={notification.id}
               className={`p-4 hover:bg-muted/50 transition-colors ${
-                !notification.read ? "bg-blue-50/50dark" : ""
+                !notification.read ? "bg-blue-50/50 dark:bg-blue-950/20" : ""
               }`}
             >
               <div className="flex items-start space-x-3">
