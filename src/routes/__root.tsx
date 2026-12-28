@@ -2,11 +2,13 @@ import type { QueryClient } from "@tanstack/react-query";
 import {
   HeadContent,
   Outlet,
+  ScriptOnce,
   Scripts,
   createRootRouteWithContext,
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Toaster } from "react-hot-toast";
+import { themeScript, useThemeSync } from "@/hooks/use-theme";
 import appCss from "../styles.css?url";
 
 const SITE_URL = "https://twitter.com";
@@ -64,18 +66,31 @@ export const Route = createRootRouteWithContext<{
 });
 
 function RootComponent() {
+  useThemeSync();
+
   return (
     <>
       <Outlet />
-      <Toaster position="top-right" />
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          style: {
+            background: "var(--popover)",
+            color: "var(--popover-foreground)",
+            border: "1px solid var(--border)",
+          },
+        }}
+      />
     </>
   );
 }
 
 function RootDocument({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    // The theme script adds a class before React hydrates.
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <ScriptOnce>{themeScript}</ScriptOnce>
         <HeadContent />
       </head>
       <body className="antialiased">

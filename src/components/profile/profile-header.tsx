@@ -79,7 +79,7 @@ export default function ProfileHeader({
           {isOwnProfile ? (
             <Button
               variant="outline"
-              className="mt-4 z-2"
+              className="mt-4 z-2 dark:bg-background dark:hover:bg-muted"
               onClick={() => setIsEditModalOpen(true)}
             >
               <Edit className="h-4 w-4 mr-2" />
@@ -88,7 +88,9 @@ export default function ProfileHeader({
           ) : (
             <Button
               variant={isFollowing ? "outline" : "default"}
-              className="mt-4 z-2"
+              className={`mt-4 z-2 ${
+                isFollowing ? "dark:bg-background dark:hover:bg-muted" : ""
+              }`}
               onClick={() => toggleFollow.mutate()}
               disabled={toggleFollow.isPending}
             >
