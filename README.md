@@ -5,7 +5,7 @@ A full-stack Twitter/X clone built with TanStack Start, Better Auth, Prisma, Neo
 ## Features
 
 - **Authentication**: Email/password and Google OAuth with Better Auth, automatic unique usernames, 7-day cookie sessions
-- **Two-factor authentication**: Opt in from `/settings/security` with an authenticator app and backup codes. Password sign-in then asks for a second code, which can also be emailed. Google sign-in skips this step
+- **Two-factor authentication**: Opt in from `/settings/security` with an authenticator app and backup codes. Password sign-in then asks for a second code, which can also be emailed. Trusted devices skip this step for 30 days, and Google sign-in always skips it
 - **Home feed**: Streamed first page, infinite scrolling, text and image tweets
 - **Interactions**: Likes, retweets, replies, follows
 - **Profiles**: Posts/Replies/Likes/Retweets tabs and a profile editor with avatar and banner uploads
