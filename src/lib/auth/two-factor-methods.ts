@@ -50,18 +50,23 @@ export function storeTwoFactorMethods(methods?: unknown) {
   }
 }
 
-/** Read the stored methods, falling back to those the server supports. */
+/**
+ * Read the stored methods, limited to those the server supports now: email may
+ * have been turned off since sign-in. Falls back to all supported methods.
+ */
 export function readTwoFactorMethods(
-  fallback: TwoFactorMethod[]
+  supported: TwoFactorMethod[]
 ): TwoFactorMethod[] {
   try {
     const stored = sessionStorage.getItem(TWO_FACTOR_METHODS_STORAGE_KEY)
-    if (!stored) return fallback
+    if (!stored) return supported
 
-    const methods = parseTwoFactorMethods(JSON.parse(stored))
-    return methods.length > 0 ? methods : fallback
+    const methods = parseTwoFactorMethods(JSON.parse(stored)).filter((method) =>
+      supported.includes(method)
+    )
+    return methods.length > 0 ? methods : supported
   } catch {
-    return fallback
+    return supported
   }
 }
 
