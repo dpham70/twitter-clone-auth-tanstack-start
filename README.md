@@ -5,6 +5,7 @@ A full-stack Twitter/X clone built with TanStack Start, Better Auth, Prisma, Neo
 ## Features
 
 - **Authentication**: Email/password and Google OAuth with Better Auth, automatic unique usernames, 7-day cookie sessions
+- **Two-factor authentication**: Opt in from `/settings/security` with an authenticator app and backup codes. Password sign-in then asks for a second code, which can also be emailed. Trusted devices skip this step for 30 days, and Google sign-in always skips it
 - **Home feed**: Streamed first page, infinite scrolling, text and image tweets
 - **Interactions**: Likes, retweets, replies, follows
 - **Profiles**: Posts/Replies/Likes/Retweets tabs and a profile editor with avatar and banner uploads
@@ -14,7 +15,8 @@ A full-stack Twitter/X clone built with TanStack Start, Better Auth, Prisma, Neo
 ## Tech Stack
 
 - **Framework**: TanStack Start, TanStack Router and TanStack Query, React 19, Vite 8, TypeScript
-- **Authentication**: Better Auth
+- **Authentication**: Better Auth, with Better Auth UI components for two-factor
+- **Email**: Resend, for emailed sign-in codes (optional)
 - **Database & ORM**: PostgreSQL (Neon) with Prisma 7
 - **Styling & UI**: Tailwind CSS v4, shadcn/ui, Radix UI, Lucide React
 - **Media**: Cloudinary (unsigned `twitter-clone` upload preset)
@@ -27,8 +29,9 @@ A full-stack Twitter/X clone built with TanStack Start, Better Auth, Prisma, Neo
     ├── routes/
     │   ├── __root.tsx            # HTML document, metadata, providers
     │   ├── _authed.tsx           # Session guard for every route below it
-    │   ├── _authed/              # Home, notifications, profile/$username, tweet/$id
+    │   ├── _authed/              # Home, notifications, profile/$username, tweet/$id, settings/security
     │   ├── sign-in.tsx, sign-up.tsx
+    │   ├── two-factor.tsx        # Second step of password sign-in
     │   └── api/auth/$.ts         # Better Auth handler
     ├── components/
     ├── hooks/
@@ -54,6 +57,11 @@ npm run dev
 ```
 
 The app runs on http://localhost:3000. The port is fixed because `BETTER_AUTH_URL` and the Google OAuth redirect URI depend on it.
+
+Two settings matter for two-factor sign-in:
+
+- **`BETTER_AUTH_SECRET`** encrypts two-factor secrets. If this app shares a database with the Next.js version, both must use the same value, or codes set up in one app fail in the other.
+- **`RESEND_API_KEY`** and **`EMAIL_FROM`** are optional. `EMAIL_FROM` must use a domain verified in Resend. Without both, the emailed code option is hidden, and authenticator app and backup codes still work.
 
 Optional sample data. `db:seedtweets` **deletes all existing users and tweets** first:
 

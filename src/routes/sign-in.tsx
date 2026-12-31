@@ -1,3 +1,4 @@
+import { PasswordInput } from "@/components/password-input";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -8,6 +9,10 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth/auth-client";
+import {
+  isTwoFactorRedirect,
+  storeTwoFactorMethods,
+} from "@/lib/auth/two-factor-methods";
 import { FaGoogle } from "react-icons/fa";
 import { Link, createFileRoute, useRouter } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
@@ -41,13 +46,26 @@ function SignIn() {
     setError("");
 
     try {
-      const { error } = await authClient.signIn.email({
+      const { data, error } = await authClient.signIn.email({
         email: formData.email,
         password: formData.password,
       });
 
       if (error) {
-        setError("An error occured. Please try again.");
+        setError(
+          error.status === 401
+            ? "Incorrect email or password."
+            : error.status === 429
+              ? "Too many attempts. Please wait a moment and try again."
+              : "An error occurred. Please try again.",
+        );
+        return;
+      }
+
+      // No session yet: the second step creates it.
+      if (isTwoFactorRedirect(data)) {
+        storeTwoFactorMethods(data.twoFactorMethods);
+        await router.navigate({ to: "/two-factor" });
         return;
       }
 
@@ -135,10 +153,10 @@ function SignIn() {
               <label htmlFor="password" className="text-sm font-medium">
                 Password
               </label>
-              <Input
+              <PasswordInput
                 id="password"
                 name="password"
-                type="password"
+                autoComplete="current-password"
                 placeholder="Enter your password"
                 value={formData.password}
                 onChange={handleChange}
