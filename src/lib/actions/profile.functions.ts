@@ -16,8 +16,9 @@ export const getUserProfile = createServerFn({ method: "GET" })
     read("Failed to fetch user profile", async () => {
       const user = await prisma.user.findUnique({
         where: { username: data.username },
-        // Query data is sent to the browser: never expose other users' emails.
-        omit: { email: true, emailVerified: true },
+        // Query data is sent to the browser: never expose other users' emails
+        // or whether they use two-factor.
+        omit: { email: true, emailVerified: true, twoFactorEnabled: true },
         include: {
           _count: {
             select: {

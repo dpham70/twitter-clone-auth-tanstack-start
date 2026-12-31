@@ -25,7 +25,7 @@ The same Twitter clone, on the same database schema, built in both Next.js and T
 ## Operating Context
 
 - Runs locally at http://localhost:3000. The port is fixed because `BETTER_AUTH_URL` and the Google OAuth redirect depend on it.
-- Every screen except sign-in and sign-up requires a session.
+- Every screen except sign-in, its two-factor step, and sign-up requires a session.
 - Core workflows: read the home feed; post text, with an optional image; like, retweet, and reply; open a tweet with its replies; view, follow, and edit profiles; check notifications.
 
 ## Capabilities and Constraints
@@ -33,6 +33,7 @@ The same Twitter clone, on the same database schema, built in both Next.js and T
 **What exists**
 
 - Sign-in with email and password or Google; usernames are unique, and one is generated if the user does not supply it.
+- Optional two-factor authentication for password sign-in, set up at `/settings/security`: authenticator app, backup codes, and emailed codes when email is configured. Google sign-in skips it.
 - A home feed of all tweets, newest first. It is not filtered by who the user follows, and it includes replies.
 - Tweets of up to 280 characters with one optional image of up to 5 MB.
 - Profiles with Posts, Replies, Likes, and Retweets tabs, and an editor for name, username, bio, avatar, and banner.

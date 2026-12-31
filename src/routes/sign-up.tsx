@@ -1,3 +1,4 @@
+import { PasswordInput } from "@/components/password-input";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -171,10 +172,10 @@ function SignUp() {
               <label htmlFor="password" className="text-sm font-medium">
                 Password
               </label>
-              <Input
+              <PasswordInput
                 id="password"
                 name="password"
-                type="password"
+                autoComplete="new-password"
                 placeholder="Create a password"
                 value={formData.password}
                 onChange={handleChange}
@@ -185,10 +186,11 @@ function SignUp() {
               <label htmlFor="confirmPassword" className="text-sm font-medium">
                 Confirm Password
               </label>
-              <Input
+              <PasswordInput
                 id="confirmPassword"
                 name="confirmPassword"
-                type="password"
+                autoComplete="new-password"
+                toggleLabel="confirm password"
                 placeholder="Confirm your password"
                 value={formData.confirmPassword}
                 onChange={handleChange}

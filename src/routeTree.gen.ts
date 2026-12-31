@@ -12,9 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthedRouteImport } from './routes/_authed'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as SignUpRouteImport } from './routes/sign-up'
+import { Route as TwoFactorRouteImport } from './routes/two-factor'
 import { Route as AuthedIndexRouteImport } from './routes/_authed/index'
 import { Route as AuthedNotificationsRouteImport } from './routes/_authed/notifications'
 import { Route as AuthedProfileUsernameRouteImport } from './routes/_authed/profile/$username'
+import { Route as AuthedSettingsSecurityRouteImport } from './routes/_authed/settings/security'
 import { Route as AuthedTweetIdRouteImport } from './routes/_authed/tweet/$id'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
@@ -32,6 +34,11 @@ const SignUpRoute = SignUpRouteImport.update({
   path: '/sign-up',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TwoFactorRoute = TwoFactorRouteImport.update({
+  id: '/two-factor',
+  path: '/two-factor',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthedIndexRoute = AuthedIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -45,6 +52,11 @@ const AuthedNotificationsRoute = AuthedNotificationsRouteImport.update({
 const AuthedProfileUsernameRoute = AuthedProfileUsernameRouteImport.update({
   id: '/profile/$username',
   path: '/profile/$username',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedSettingsSecurityRoute = AuthedSettingsSecurityRouteImport.update({
+  id: '/settings/security',
+  path: '/settings/security',
   getParentRoute: () => AuthedRoute,
 } as any)
 const AuthedTweetIdRoute = AuthedTweetIdRouteImport.update({
@@ -62,17 +74,21 @@ export interface FileRoutesByFullPath {
   '/': typeof AuthedIndexRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
+  '/two-factor': typeof TwoFactorRoute
   '/notifications': typeof AuthedNotificationsRoute
   '/profile/$username': typeof AuthedProfileUsernameRoute
+  '/settings/security': typeof AuthedSettingsSecurityRoute
   '/tweet/$id': typeof AuthedTweetIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
+  '/two-factor': typeof TwoFactorRoute
   '/notifications': typeof AuthedNotificationsRoute
   '/': typeof AuthedIndexRoute
   '/profile/$username': typeof AuthedProfileUsernameRoute
+  '/settings/security': typeof AuthedSettingsSecurityRoute
   '/tweet/$id': typeof AuthedTweetIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
@@ -81,9 +97,11 @@ export interface FileRoutesById {
   '/_authed': typeof AuthedRouteWithChildren
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
+  '/two-factor': typeof TwoFactorRoute
   '/_authed/notifications': typeof AuthedNotificationsRoute
   '/_authed/': typeof AuthedIndexRoute
   '/_authed/profile/$username': typeof AuthedProfileUsernameRoute
+  '/_authed/settings/security': typeof AuthedSettingsSecurityRoute
   '/_authed/tweet/$id': typeof AuthedTweetIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
@@ -93,17 +111,21 @@ export interface FileRouteTypes {
     | '/'
     | '/sign-in'
     | '/sign-up'
+    | '/two-factor'
     | '/notifications'
     | '/profile/$username'
+    | '/settings/security'
     | '/tweet/$id'
     | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/sign-in'
     | '/sign-up'
+    | '/two-factor'
     | '/notifications'
     | '/'
     | '/profile/$username'
+    | '/settings/security'
     | '/tweet/$id'
     | '/api/auth/$'
   id:
@@ -111,9 +133,11 @@ export interface FileRouteTypes {
     | '/_authed'
     | '/sign-in'
     | '/sign-up'
+    | '/two-factor'
     | '/_authed/notifications'
     | '/_authed/'
     | '/_authed/profile/$username'
+    | '/_authed/settings/security'
     | '/_authed/tweet/$id'
     | '/api/auth/$'
   fileRoutesById: FileRoutesById
@@ -122,6 +146,7 @@ export interface RootRouteChildren {
   AuthedRoute: typeof AuthedRouteWithChildren
   SignInRoute: typeof SignInRoute
   SignUpRoute: typeof SignUpRoute
+  TwoFactorRoute: typeof TwoFactorRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
@@ -148,6 +173,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignUpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/two-factor': {
+      id: '/two-factor'
+      path: '/two-factor'
+      fullPath: '/two-factor'
+      preLoaderRoute: typeof TwoFactorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authed/': {
       id: '/_authed/'
       path: '/'
@@ -167,6 +199,13 @@ declare module '@tanstack/react-router' {
       path: '/profile/$username'
       fullPath: '/profile/$username'
       preLoaderRoute: typeof AuthedProfileUsernameRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/settings/security': {
+      id: '/_authed/settings/security'
+      path: '/settings/security'
+      fullPath: '/settings/security'
+      preLoaderRoute: typeof AuthedSettingsSecurityRouteImport
       parentRoute: typeof AuthedRoute
     }
     '/_authed/tweet/$id': {
@@ -190,6 +229,7 @@ interface AuthedRouteChildren {
   AuthedNotificationsRoute: typeof AuthedNotificationsRoute
   AuthedIndexRoute: typeof AuthedIndexRoute
   AuthedProfileUsernameRoute: typeof AuthedProfileUsernameRoute
+  AuthedSettingsSecurityRoute: typeof AuthedSettingsSecurityRoute
   AuthedTweetIdRoute: typeof AuthedTweetIdRoute
 }
 
@@ -197,6 +237,7 @@ const AuthedRouteChildren: AuthedRouteChildren = {
   AuthedNotificationsRoute: AuthedNotificationsRoute,
   AuthedIndexRoute: AuthedIndexRoute,
   AuthedProfileUsernameRoute: AuthedProfileUsernameRoute,
+  AuthedSettingsSecurityRoute: AuthedSettingsSecurityRoute,
   AuthedTweetIdRoute: AuthedTweetIdRoute,
 }
 
@@ -207,6 +248,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthedRoute: AuthedRouteWithChildren,
   SignInRoute: SignInRoute,
   SignUpRoute: SignUpRoute,
+  TwoFactorRoute: TwoFactorRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport

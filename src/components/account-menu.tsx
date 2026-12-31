@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { useRouter } from "@tanstack/react-router";
-import { Check, LogOut, Monitor, Moon, Sun } from "lucide-react";
+import { Link, useRouter } from "@tanstack/react-router";
+import { Check, LogOut, Monitor, Moon, ShieldCheck, Sun } from "lucide-react";
 import { DropdownMenu } from "radix-ui";
 import type { ReactNode } from "react";
 import toast from "react-hot-toast";
@@ -67,6 +67,12 @@ export function AccountMenu({ children }: { children: ReactNode }) {
             ))}
           </DropdownMenu.RadioGroup>
           <DropdownMenu.Separator className="my-1 h-px bg-border" />
+          <DropdownMenu.Item asChild className={itemClass}>
+            <Link to="/settings/security">
+              <ShieldCheck className="size-4" />
+              Security
+            </Link>
+          </DropdownMenu.Item>
           <DropdownMenu.Item
             onSelect={handleSignOut}
             className={cn(itemClass, "text-red-600 dark:text-red-400")}
